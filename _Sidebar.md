@@ -12,7 +12,6 @@
     - [[inBoard|inBoard]]
     - [[inSwipe|inSwipe]]
   - [[Interstitial (inFlow)|Interstitial]]
-  - [[Banner (inLine)|Banner]]
 
 **[[Good Practises|Good-Practises]]**
 
