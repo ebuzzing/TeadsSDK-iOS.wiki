@@ -4,5 +4,4 @@ Basically, you will have the choice between different ad format types. Each one 
     - [[inRead|inRead]]
     - [[inBoard|inBoard]]
     - [[inSwipe|inSwipe]]
-  - [[Banner (inline)|Banner]]
   - [[Interstitial (fullscreen)|Interstitial]]
