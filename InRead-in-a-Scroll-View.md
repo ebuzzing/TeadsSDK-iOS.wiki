@@ -104,17 +104,24 @@ Add the following code to your view controller's viewDidLoad method :
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practises|Good-Practises]].
 
 ####Step 3
+Create a boolean to know if the ad is ready to be loaded. You will have to set it according to delegates methods triggering.
+```objective-c 
+@property (assign, nonatomic) BOOL adExperienceLoaded;
+```
 
 Add then the following code to your view controller's viewWillAppear to load the ad.
 
 ```objective-c
--(void)viewWillAppear:(BOOL)animated {
-  [super viewWillAppear:animated];
+-(void)viewDidAppear:(BOOL)animated {
+  [super viewDidAppear];
 
   // ... your other -viewWillAppear code ..
 
-  // Call the load method to load the content of the ad inside the container
-  [self.teadsInRead load];
+  //If your inRead is ready
+  if (self.adExperienceLoaded) {
+    // Call the load method to load the content of the ad inside the container
+    [self.teadsInRead viewControllerAppeared:self];
+  }
 }
 ```
 
@@ -125,12 +132,13 @@ _Depending on your application's view hierarchy, you should test the TeadsNative
 You can call `cleanWithViewController:` method in viewWillDisappear to release all objects related to your inRead.
 
 ```objective-c
--(void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
+-(void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear];
     
    // ... your other -viewWillDisappear code ..
-
-    [self.teadsInRead cleanWithViewController:self];
+  if (self.adExperienceLoaded) {
+    [self.teadsInRead viewControllerDisappeared:self];
+  }
 }
   ```
 
