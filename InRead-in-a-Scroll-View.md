@@ -104,7 +104,7 @@ Add the following code to your view controller's viewDidLoad method :
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practises|Good-Practises]].
 
 ####Step 3
-Create a boolean to know if the ad is ready to be loaded. You will have to set it according to delegates methods triggering.
+You can use a boolean to [[track your video ad status|Good-Practises#track-your-video-ad-status]].
 ```objective-c 
 @property (assign, nonatomic) BOOL adExperienceLoaded;
 ```
