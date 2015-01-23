@@ -24,7 +24,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-
   //Your custom ad tracking status : the ad is not loaded yet
   self.adExperienceLoaded = NO;
 
