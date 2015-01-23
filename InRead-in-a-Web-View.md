@@ -10,10 +10,12 @@ Declare that your view controller implements the TeadsNativeVideoDelegate protoc
   ```objective-c
 @interface MyViewController : UIViewController <UIWebViewDelegate, TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInRead``` property :
+Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track your ad status :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
+@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
+*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Add the following code to your view controller's viewDidLoad method :
 
@@ -46,24 +48,32 @@ _You must specify a <u>unique</u> HTML node in the web page._
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-Add the following code to your view controller's viewWillAppear and viewWillDisappear methods
+Add the following code to your view controller's viewDidAppear and viewDidDisappear methods
 
 ```objective-c
--(void)viewWillAppear:(BOOL)animated {
-  [super viewWillAppear:animated];
+-(void)viewDidAppear:(BOOL)animated {
+  [super viewDidAppear];
 
-  // ... your other -viewWillAppear code ..
+  // ... your other -viewDidAppear code ..
 
-  // Call the load method to load the content of the ad inside the container
-  [self.teadsInRead load];
+  //Check the status of your TeadsNativeVideo
+  if (self.adExperienceLoaded) {
+    //If loaded, let know your teadsInRead that your view has appeared : it will take proper actions on video ad (play if displayed, pause if not, show if needed, etc..)
+    [self.teadsInRead viewControllerAppeared:self];    
+  } else {
+    // Call the load method to load the content of the ad inside the container
+    [self.teadsInRead load];
+  }
 }
 
--(void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
+-(void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear];
     
-   // ... your other -viewWillDisappear code ..
+  // ... your other -viewDidDisappear code ..
 
-    [self.teadsInRead cleanWithViewController:self];
+  if (self.adExperienceLoaded) {
+    [self.teadsInRead viewControllerDisappeared:self];
+  }
 }
   ```
 
@@ -79,7 +89,6 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 #pragma mark - TeadsNativeVideoDelegate
 
  @optional
-
 
 /**
  * NativeVideo Failed to Load
@@ -160,7 +169,35 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 - (void)teadsNativeVideoDidUnmute:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Was Clicked
+ * NativeVideo Will expand
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoWillExpand:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo Did expand
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoDidExpand:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo Will collapse
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoWillCollapse:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo did collapse
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoDidCollapse:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo was clicked
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
@@ -174,32 +211,32 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 - (void)teadsNativeVideoDidClickBrowserClose:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Will Take Over Fullscreen (expanding)
+ * NativeVideo Will Take Over Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoWillTakeOverFullScreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Did Take Over Fullscreen (expanded)
+ * NativeVideo Did Take Over Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoDidTakeOverFullScreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Will Dismiss (closing)
+ * NativeVideo Will Dismiss Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoWillDismiss:(TeadsNativeVideo *)nativeVideo;
+- (void)teadsNativeVideoWillDismissFullscreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Did Dismiss (closed)
+ * NativeVideo Did Dismiss Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoDidDismiss:(TeadsNativeVideo *)nativeVideo;
+- (void)teadsNativeVideoDidDismissFullscreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
  * NativeVideo Skip Button Was Tapped (skip button pressed)
