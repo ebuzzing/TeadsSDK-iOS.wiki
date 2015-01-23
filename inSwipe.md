@@ -12,16 +12,23 @@ Declare that your view controller implements the TeadsNativeVideoDelegate protoc
   ```objective-c
 @interface MyViewController : UIPageViewController <TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInSwipe``` property :
+Declare a ```TeadsNativeVideo *teadsInSwipe``` property, and a boolean to track your ad status :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInSwipe;
+@property (assign, nonatomic) BOOL teadsInSwipeIsLoaded;
   ```
+
+*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+
 Then, add the following code to your view controller's viewDidLoad method : 
 
   ```objective-c
 -(void)viewDidLoad {
 
   // ... your other -viewDidLoad code ..
+
+  //Your custom ad tracking status : the ad is not loaded yet
+  self.teadsInSwipeIsLoaded = NO;
 
   // Create the teadsInSwipe with a PLACEMENT_ID, a pageViewController, an index at which the inSwipe will be inserted, the current index of the pageViewController, and a delegate
   self.teadsInSwipe = [[TeadsNativeVideo alloc] initInSwipeWithPlacementId:@"YOUR_PLACEMENT_ID"  pageViewController:self insertionIndex:2 currentIndex:0 delegate:self];
@@ -30,7 +37,7 @@ Then, add the following code to your view controller's viewDidLoad method :
   ```
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-Now that you have a reference to a ```teadsInSwipe``` you can use the ```load``` method to load the content of the interstitial.
+Now that you have a reference to a ```teadsInSwipe``` you can use the ```load``` method to load the content of the ad.
 
   ```objective-c
 [self.teadsInSwipe load];
@@ -124,7 +131,35 @@ In order to show the ad, you will need to wait for the interstitial to be proper
 - (void)teadsNativeVideoDidUnmute:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Was Clicked
+ * NativeVideo Will expand
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoWillExpand:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo Did expand
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoDidExpand:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo Will collapse
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoWillCollapse:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo did collapse
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoDidCollapse:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo was clicked
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
@@ -138,32 +173,32 @@ In order to show the ad, you will need to wait for the interstitial to be proper
 - (void)teadsNativeVideoDidClickBrowserClose:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Will Take Over Fullscreen (expanding)
+ * NativeVideo Will Take Over Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoWillTakeOverFullScreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Did Take Over Fullscreen (expanded)
+ * NativeVideo Did Take Over Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoDidTakeOverFullScreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Will Dismiss (closing)
+ * NativeVideo Will Dismiss Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoWillDismiss:(TeadsNativeVideo *)nativeVideo;
+- (void)teadsNativeVideoWillDismissFullscreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Did Dismiss (closed)
+ * NativeVideo Did Dismiss Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoDidDismiss:(TeadsNativeVideo *)nativeVideo;
+- (void)teadsNativeVideoDidDismissFullscreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
  * NativeVideo Skip Button Was Tapped (skip button pressed)
