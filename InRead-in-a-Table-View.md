@@ -35,7 +35,7 @@ Add the following code to your view controller's viewDidLoad method :
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-Add the following code to your view controller's viewWillAppear and viewWillDisappear methods
+Add the following code to your view controller's viewDidAppear and viewDidDisappear methods
 
 ```objective-c
 -(void)viewDidAppear:(BOOL)animated {
