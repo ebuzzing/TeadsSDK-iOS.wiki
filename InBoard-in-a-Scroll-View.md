@@ -19,7 +19,7 @@ Declare that your view controller implements the TeadsNativeVideoDelegate protoc
   ```objective-c
 @interface MyViewController : UIViewController <TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInBoard``` property, and a boolean to track your ad status :+1: 
+Declare a ```TeadsNativeVideo *teadsInBoard``` property, and a boolean to track your ad status : 
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInBoard;
 @property (assign, nonatomic) BOOL adExperienceLoaded;
