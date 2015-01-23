@@ -241,4 +241,4 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 
 ###Good practices
 
-We recommend to call ``` [self.teadsInRead load] ``` **in viewDidAppear method**. Otherwise it can be placed in viewDidAppear method, but might result in some delay with the load and display.
+We recommend to call ``` [self.teadsInRead load] ``` **in viewDidAppear method**.
