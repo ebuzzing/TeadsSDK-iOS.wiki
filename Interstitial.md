@@ -14,10 +14,14 @@ Declare that your view controller implements the TeadsInterstitialDelegate proto
   ```objective-c
 @interface MyViewController : UIViewController <TeadsInterstitialDelegate>
   ```
-Declare a ```TeadsInterstitial *teadsInterstitial``` property :
+Declare a ```TeadsInterstitial *teadsInterstitial``` , and a boolean to track your ad status :
   ```objective-c
 @property (nonatomic, strong) TeadsInterstitial *teadsInterstitial;
+@property (assign, nonatomic) BOOL teadsInterstitialIsLoaded;
   ```
+
+*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+
 Then, add the following code to your view controller's viewDidLoad method : 
 
   ```objective-c
@@ -25,9 +29,12 @@ Then, add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
+  //Your custom ad tracking status : the ad is not loaded yet
+  self.teadsInterstitialIsLoaded = NO;
+
   // Create the teadsInterstitial with a PLACEMENT_ID, a frame, a rootViewController and a delegate
   self.teadsInterstitial = [[TeadsInterstitial alloc] initWithPlacementId:@"YOUR_PLACEMENT_ID" rootViewController:self delegate:self];
-  ...
+}
   ```
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
@@ -38,12 +45,20 @@ Now that you have a reference to a ```teadsInterstitial``` you can use the ```lo
   ```
 Calling the ```load``` method won’t display the ad straight away. It will load the content before you can show it.
 
-In order to show the ad, you will need to wait for the interstitial to be properly loaded and then call (see listeners section below): 
+In order to show the ad, you will need to wait for the interstitial to be properly loaded and then call `show` method : 
+ 
+  ```objective-c
+[self.teadsInterstitial show];
+  ```
+
+If you want to show as soon as it is available, you can make the `show` call in `teadsInterstitialDidLoad:` delegate callback method.
 
   ```objective-c
 - (void)teadsInterstitialDidLoad:(TeadsInterstitial *)interstitial{
   
   // ... your other code ..
+
+  self.teadsInterstitialIsLoaded = YES;
 
   // Present the ad modally
   [self.teadsInterstitial show];
@@ -125,5 +140,3 @@ TeadsInterstitialDelegate includes a variety of optional callbacks that you may 
  */
 - (void)teadsInterstitialRewardUnlocked:(TeadsInterstitial *)interstitial;
   ```
-
-Interstitial ads can be incentivized. See the [[Reward Management (Optional)|Reward-Management]] paragraph for more info.
