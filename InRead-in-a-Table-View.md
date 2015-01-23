@@ -16,6 +16,7 @@ Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track y
 @property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
 *(see [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+
 Add the following code to your view controller's viewDidLoad method :
 
 ```objective-c
