@@ -10,11 +10,12 @@ Declare that your tableview controller implements the TeadsNativeVideoDelegate p
   ```objective-c
 @interface MyViewController : UITableViewController <TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInRead``` property :
+Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track your ad status :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
+@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
-
+*(see [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
 Add the following code to your view controller's viewDidLoad method :
 
 ```objective-c
@@ -74,7 +75,6 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 #pragma mark - TeadsNativeVideoDelegate
 
  @optional
-
 
 /**
  * NativeVideo Failed to Load
