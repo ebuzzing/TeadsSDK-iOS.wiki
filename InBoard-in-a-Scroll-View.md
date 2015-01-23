@@ -25,6 +25,8 @@ Declare a ```TeadsNativeVideo *teadsInBoard``` property, and a boolean to track 
 @property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
 
+*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+
 ####Step 2 
 Important : if you are using views with autolayout, go directly to <b>Step 2 bis</b> [<u>Using views with autolayout part</u>](#using-views-with-autolayout).
 
