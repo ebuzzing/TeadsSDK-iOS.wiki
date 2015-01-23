@@ -5,12 +5,13 @@
   - [Pause/resume your video ad](#pauseresume-your-video-ad)
   - [Remove and release resources used by the ad](#remove-and-release-resources-used-by-the-ad)
 - [Interstitial (inFlow)](#interstitial-inflow)
+  - [Track your inFlow ad status](#track-your-inflow-ad-status)
 
 ###Native video
 
 ####Allocate and load a native video
 
-The allocation of an inRead, inBoard or inSwipe should be in `viewDidLoad`, and the `load` call should be placed in `viewWillAppear`
+The allocation of an inRead, inBoard, inFlow or inSwipe should be in `viewDidLoad`, and the `load` call should be placed in `viewDidAppear`
 
 _E.g. inRead implementation in a scrollview_
 
@@ -32,19 +33,18 @@ _(For implementation of all ad formats in other elements, read [[Native video|Na
 }
   ```
 
-**The publisher has the responsibility of the `load` method call: not do to it if the TeadsNativeVideo object is already loaded or presented.**
+<u>**The publisher has the responsibility of the `load` method call: not do to it if the TeadsNativeVideo object is already loaded or presented.**</u>
 
 Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [Track your video ad status](#track-your-video-ad-status) to see a way to do so.
 
 ####Track your video ad status
 
-Among other ways, you can declare and use BOOL properties to keep a track of the current status of your ad.
+Among many other ways, you can declare and use BOOL properties to keep a track of the current status of your ad.
 
   ```objective-c
 @interface MyViewController : UIViewController <TeadsNativeVideoDelegate>
 
-  @property (assign, nonatomic) BOOL videoAdIsPresented;
-  @property (assign, nonatomic) BOOL videoAdIsPlaying;
+@property (assign, nonatomic) BOOL adIsLoaded;
 
 @end
 ```
@@ -55,27 +55,11 @@ Among other ways, you can declare and use BOOL properties to keep a track of the
 #pragma mark - TeadsNativeVideoDelegate
 
 - (void)teadsNativeVideoDidLoad:(TeadsNativeVideo *)nativeVideo {
-      self.videoIsPresented = YES;
+    self.adIsLoaded = YES;
 }
 
-- (void)teadsNativeVideoDidDismiss:(TeadsNativeVideo *)nativeVideo {
-      self.videoIsPresented = NO;
-}
-
-- (void)teadsNativeVideoDidStart:(TeadsNativeVideo *)nativeVideo {
-      self.videoIsPlaying = YES;
-}
-
-- (void)teadsNativeVideoDidStop:(TeadsNativeVideo *)nativeVideo {
-      self.videoIsPlaying = NO;
-}
-
-- (void)teadsNativeVideoDidPause:(TeadsNativeVideo *)nativeVideo {
-      self.videoIsPlaying = NO;
-}
-
-- (void)teadsNativeVideoDidResume:(TeadsNativeVideo *)nativeVideo {
-      self.videoIsPlaying = YES;
+-(void)teadsNativeVideoDidCollapse:(TeadsNativeVideo *)nativeVideo {
+    self.adIsLoaded = NO;
 }
 ```
 
@@ -101,7 +85,9 @@ Here the inRead play will resume when the view has appeared.
       [super viewDidAppear:animated];
       // ... your other -viewDidAppear code ..
 
-      [self.teadsInRead requestPlay];
+      if(self.adIsLoaded) {
+        [self.teadsInRead requestPlay];
+      }
 }
 ```
 
@@ -119,4 +105,37 @@ Here the inRead play will resume when the view has appeared.
 [self.teadsInRead cleanWithViewController:self]
 ```
 
+
 ###Interstitial (inFlow)
+
+You must call `show` method only when your insterstitial is loaded.
+
+```objective-c 
+//Teads Interstitial is loaded ?
+if (self.teadsInterstitialIsLoaded) {
+  //We show it
+  [self.teadsInterstitial show];
+}
+```
+
+####Track your inFlow ad status
+
+You can use delegates methodes to track interstitial load state
+
+```objective-c 
+//Teads Interstitial is loaded ?
+- (void)teadsInterstitial:(TeadsInterstitial *)interstitial didFailLoading:(TeadsError *)error {
+    self.teadsInterstitialIsLoaded = NO;
+}
+
+// Interstitial Did Load (loaded successfully)
+- (void)teadsInterstitialDidLoad:(TeadsInterstitial *)interstitial {
+    self.teadsInterstitialIsLoaded = YES;
+}
+
+// Interstitial Did Dismiss Fullscreen (closed)
+- (void)teadsInterstitialDidDismissFullScreen:(TeadsInterstitial *)interstitial {
+    //has been dismissed : ad is not loaded anymore
+    self.teadsInterstitialIsLoaded = NO;
+}
+```
