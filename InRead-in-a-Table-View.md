@@ -242,7 +242,3 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
  */
 - (void)teadsNativeVideoSkipButtonDidShow:(TeadsNativeVideo *)nativeVideo;
   ```
-
-###Good practices
-
-We recommend to call ``` [self.teadsInRead load] ``` **in viewDidAppear method**.
