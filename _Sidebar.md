@@ -15,7 +15,4 @@
 
 **[[Good Practises|Good-Practises]]**
 
-**[[Advanced settings|Advanced-Settings]]**
-  - [[Reward Management|Reward-Management]]
-
 **[[Contacts and useful information|Contacts-and-useful-information]]**
