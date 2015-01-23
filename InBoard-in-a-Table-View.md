@@ -13,7 +13,10 @@ Declare that your tableview controller implements the TeadsNativeVideoDelegate p
 Declare a ```TeadsNativeVideo *teadsInBoard``` property :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInBoard;
+@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
+
+*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Add the following code to your view controller's viewDidLoad method :
 
@@ -21,6 +24,9 @@ Add the following code to your view controller's viewDidLoad method :
 -(void)viewDidLoad{
 
   // ... your other -viewDidLoad code ..
+
+  //Your custom ad tracking status : the ad is not loaded yet
+  self.adExperienceLoaded = NO;
 
   // Create the teadsInBoard with a PLACEMENT_ID, a tableView, a rootViewController and a delegate
   self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID" tableView:self.tableView rootViewController:self delegate:self];
@@ -30,24 +36,32 @@ Add the following code to your view controller's viewDidLoad method :
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-Add the following code to your view controller's viewWillAppear and viewWillDisappear methods
+Add the following code to your view controller's viewDidAppear and viewDidDisappear methods
 
 ```objective-c
--(void)viewWillAppear:(BOOL)animated {
-  [super viewWillAppear:animated];
+-(void)viewDidAppear:(BOOL)animated {
+  [super viewDidAppear];
 
-  // ... your other -viewWillAppear code ..
+  // ... your other -viewDidAppear code ..
 
-  // Call the load method to load the content of the ad inside the container
-  [self.teadsInBoard load];
+  //Check the status of your TeadsNativeVideo
+  if (self.adExperienceLoaded) {
+    //If loaded, let know your teadsInBoard that your view has appeared : it will take proper actions on video ad (play if displayed, pause if not, show if needed, etc..)
+    [self.teadsInBoard viewControllerAppeared:self];    
+  } else {
+    // Call the load method to load the content of the ad inside the container
+    [self.teadsInBoard load];
+  }
 }
 
--(void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
+-(void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear];
     
-   // ... your other -viewWillDisappear code ..
+  // ... your other -viewDidDisappear code ..
 
-    [self.teadsInBoard cleanWithViewController:self];
+  if (self.adExperienceLoaded) {
+    [self.teadsInBoard viewControllerDisappeared:self];
+  }
 }
   ```
 
@@ -198,7 +212,3 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
  */
 - (void)teadsNativeVideoSkipButtonDidShow:(TeadsNativeVideo *)nativeVideo;
   ```
-
-###Good practices
-
-We recommend to call ``` [self.teadsInBoard load] ``` **in viewWillAppear method**. Otherwise it can be placed in viewDidAppear method, but might result in some delay with the load and display.
