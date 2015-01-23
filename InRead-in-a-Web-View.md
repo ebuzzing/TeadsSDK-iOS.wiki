@@ -34,8 +34,6 @@ Add the following code to your view controller's viewDidLoad method :
 
 _“YOUR_PLACEHOLDER”_ must be a NSString containing a CSS-based syntax, used to target the HTML node that will be used to place the inRead ad. 
 
-_You must specify a <u>unique</u> HTML node in the web page._
-
 * Target a HTML node with parameter ```id="myElementID"```:
     ```objective-c
 @"#myElementID"
