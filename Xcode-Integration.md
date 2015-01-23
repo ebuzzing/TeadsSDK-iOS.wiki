@@ -27,21 +27,15 @@ Check that `TeadsSDK.framework` appears in the **Build Phases** tab of your proj
 Now add all the required iOS Frameworks listed below if your application is not already using them:
 
 * `AVFoundation.framework`
-* `AdSupport.framework`
 * `CFNetwork.framework`
 * `CoreMedia.framework`
 * `CoreVideo.framework`
 * `CoreMotion.framework`
-* `CoreLocation.framework`
-* `CoreTelephony.framework`
 * `EventKit.framework`
 * `Foundation.framework`
 * `MediaPlayer.framework`
-* `MessageUI.framework`
 * `Security.framework`
-* `Social.framework`
 * `SystemConfiguration.framework`
-* `Twitter.framework`
 * `UIKit.framework`
 
 Also add the following dynamic libraries
