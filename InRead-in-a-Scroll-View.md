@@ -15,14 +15,12 @@ Import the ```TeadsNativeVideo.h``` header file in your view controller's header
 #import <TeadsSDK/TeadsNativeVideo.h>
   ```
 
-Declare that your view controller implements the TeadsNativeVideoDelegate protocol :
-  ```objective-c
-@interface MyViewController : UIViewController <TeadsNativeVideoDelegate>
-  ```
-Declare a ```TeadsNativeVideo *teadsInRead``` property :
+Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track your ad status :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
+@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
+*(see [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 ####Step 2 
 Important : if you are using views with autolayout, go directly to <b>Step 2 bis</b> [<u>Using views with autolayout part</u>](#using-views-with-autolayout).
@@ -35,6 +33,9 @@ Add the following code to your view controller's viewDidLoad method :
 -(void)viewDidLoad{
 
   // ... your other -viewDidLoad code ..
+
+  //Your custom ad tracking status : the ad is not loaded yet
+  self.adExperienceLoaded = NO;
 
   // Create the teadsInRead with a PLACEMENT_ID, a UI element after which the inRead will be displayed, a scrollView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID"  afterView:self.labelForVideo scrollView:self.scrollView rootViewController:self delegate:self];
@@ -93,6 +94,9 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
+  //Your custom ad tracking status : the ad is not loaded yet
+  self.adExperienceLoaded = NO;
+
   // Create the teadsInRead with a PLACEMENT_ID, a UI element 'self.inReadView created in your .xib or storyboard and linked to your controller, a scrollView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" forPlaceHolder:self.inReadView withHeightConstraint:self.inReadConstraint scrollView:self.scrollView rootViewController:self delegate:self];
   ...
@@ -109,18 +113,21 @@ You can use a boolean to [[track your video ad status|Good-Practises#track-your-
 @property (assign, nonatomic) BOOL adExperienceLoaded;
 ```
 
-Add then the following code to your view controller's viewWillAppear to load the ad.
+Add then the following code to your view controller's viewDidAppear to load the ad.
 
 ```objective-c
 -(void)viewDidAppear:(BOOL)animated {
   [super viewDidAppear];
 
-  // ... your other -viewWillAppear code ..
+  // ... your other -viewDidAppear code ..
 
-  //If your inRead is ready
+  //Check the status of your TeadsNativeVideo
   if (self.adExperienceLoaded) {
+    //If loaded, let know your teadsInRead that your view has appeared : it will take proper actions on video ad (play if displayed, pause if not, show if needed, etc..)
+    [self.teadsInRead viewControllerAppeared:self];    
+  } else {
     // Call the load method to load the content of the ad inside the container
-    [self.teadsInRead viewControllerAppeared:self];
+    [self.teadsInRead load];
   }
 }
 ```
@@ -129,13 +136,13 @@ Add then the following code to your view controller's viewWillAppear to load the
 
 _Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [[Track your video ad status|Good-Practises#track-your-video-ad-status]] to see a way to do so._
 
-You can call `cleanWithViewController:` method in viewWillDisappear to release all objects related to your inRead.
+You can call `viewControllerDisappeared:self:` method in viewDidDisappear inRead, in this case the ad will keep its current status to be able to be resumed later if needed.
 
 ```objective-c
 -(void)viewDidDisappear:(BOOL)animated {
     [super viewDidDisappear];
     
-   // ... your other -viewWillDisappear code ..
+   // ... your other -viewDidDisappear code ..
   if (self.adExperienceLoaded) {
     [self.teadsInRead viewControllerDisappeared:self];
   }
