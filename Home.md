@@ -16,11 +16,7 @@
     -  [[inBoard|inBoard]]
     -  [[inSwipe|inSwipe]]
   -  [[Interstitial (inFlow)|Interstitial]]
-  -  [[Banner (inLine)|Banner]]
 
 ### [[Good Practises|Good-Practises]]
-
-### [[Advanced Settings|Advanced-Settings]]
-  -  [[Reward Management|Reward-Management]]
 
 ### [[Contacts and useful information|Contacts-and-useful-information]]
