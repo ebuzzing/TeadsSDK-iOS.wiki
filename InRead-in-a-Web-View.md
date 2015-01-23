@@ -24,6 +24,8 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
+  //Your custom ad tracking status : the ad is not loaded yet
+  self.adExperienceLoaded = NO;
   // Create the teadsInRead with a PLACEMENT_ID, a PlaceHolder Text, an UIWebView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" webView:self.webView rootViewController:self delegate:self]; 
   ...
