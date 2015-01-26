@@ -13,6 +13,6 @@
     - [[inSwipe|inSwipe]]
   - [[Interstitial (inFlow)|Interstitial]]
 
-**[[Good Practises|Good-Practises]]**
+**[[Good Practices|Good-Practices]]**
 
 **[[Contacts and useful information|Contacts-and-useful-information]]**
