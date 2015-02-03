@@ -1,4 +1,4 @@
-1. Download the Teads SDK files [here](https://github.com/ebuzzing/TeadsSDK-iOS/releases/download/v1.0/TeadsSDK-1.0.zip)
+1. Download the Teads SDK files [here](https://github.com/ebuzzing/TeadsSDK-iOS/releases/download/v1.0.1/TeadsSDK-V1.0.1.zip)
 2. Unzip the **TeadsSDK.zip**. It contains 1 files :
 	* `TeadsSDK.framework`
 
