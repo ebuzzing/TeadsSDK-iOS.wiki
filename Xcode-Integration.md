@@ -41,6 +41,7 @@ Now add all the required iOS Frameworks listed below if your application is not 
 Also add the following dynamic libraries
 * `libz.dylib`
 * `libsqlite3.0.dylib`
+* `libxml2.dylib`
 
 
 ###Configure Build Settings###
