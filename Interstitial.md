@@ -20,7 +20,7 @@ Declare a ```TeadsInterstitial *teadsInterstitial``` , and a boolean to track yo
 @property (assign, nonatomic) BOOL teadsInterstitialIsLoaded;
   ```
 
-*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Then, add the following code to your view controller's viewDidLoad method : 
 
