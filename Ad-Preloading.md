@@ -2,8 +2,9 @@
 
 ####TeadsAdFactory
 - [Implementation](#implementation-in-your-.m-file)
-- [Native video ad preloading](#native-video-ad-preloading)
-- [Fullscreen video ad preloading](#fullscreen-video-ad-preloading)
+  - [Native video ad preloading](#native-video-ad-preloading)
+  - [Fullscreen video ad preloading](#fullscreen-video-ad-preloading)
+- [Receiving Teads Ad Factory Delegate Callbacks](#receiving-teads-ad-factory-delegate-callbaks)
 
 Teads SDK offers you the possibility to preload ads whenever you want, and use them anytime you want.
 
@@ -50,7 +51,7 @@ To preload a fullscreen ad, do the following call :
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-Use of delegates
+####Receiving Teads Ad Factory Delegate Callbacks
 
 ```objective-c 
 #pragma mark - TeadsAdFactoryDelegate delegates
