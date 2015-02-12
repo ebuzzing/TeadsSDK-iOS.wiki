@@ -7,7 +7,7 @@
 
 Teads SDK offers you the possibility to preload ads whenever you want, and use them anytime you want.
 
-####Teads Ad Factory Implementation :
+####Teads Ad Factory Implementation
 
 <u>Implementation in your **.h file**</u>
 
