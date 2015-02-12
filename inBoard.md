@@ -7,4 +7,4 @@ You can integrate inBoard ads in various UI elements:
 - [[TableView|InBoard-in-a-Table-View]]
 - [[WebView|InBoard-in-a-Web-View]]
 
-Check also [[Good Practises|Good-Practises]] to see other and more advanced ways to implement an inBoard ad.
+Check also [[Good Practices|Good-Practices]] to see other and more advanced ways to implement an inBoard ad.
