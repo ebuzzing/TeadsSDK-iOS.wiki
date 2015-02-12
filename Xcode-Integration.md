@@ -14,11 +14,11 @@ First, copy `TeadsSDK.framework` and `TeadsSDKResources.bundle` file inside your
 
   * Right-click on your Resources group (or any group of your project where you locate the resources) and select **"Add files to... "** and choose **TeadsSDKResources.bundle**.
 
-[[addframework.png]]
+  [[addframework.png]]
 
   * Right-click on the Frameworks group and select **"Add files to... "** and choose **TeadsSDK.framework**.
 
-[[addframework.png]]
+  [[addframework.png]]
 
 
 Check that `TeadsSDK.framework` and `TeadsSDKResources.bundle` both appears in the **Build Phases** tab of your project, respectively in the **Link Binaries With Libraries** list and the **Copy Bundle Resources** list.
