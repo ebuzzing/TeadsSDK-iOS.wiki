@@ -20,7 +20,7 @@ Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track y
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
 @property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
-*(see [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+*(see [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 ####Step 2 
 Important : if you are using views with autolayout, go directly to <b>Step 2 bis</b> [<u>Using views with autolayout part</u>](#using-views-with-autolayout).
@@ -105,10 +105,10 @@ Add the following code to your view controller's viewDidLoad method :
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practises|Good-Practises]].
+For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 ####Step 3
-You can use a boolean to [[track your video ad status|Good-Practises#track-your-video-ad-status]].
+You can use a boolean to [[track your video ad status|Good-Practices#track-your-video-ad-status]].
 ```objective-c 
 @property (assign, nonatomic) BOOL adExperienceLoaded;
 ```
@@ -134,7 +134,7 @@ Add then the following code to your view controller's viewDidAppear to load the 
 
 **The publisher has the responsibility of the `load` method call: not do to it if the TeadsNativeVideo object is already loaded or presented.**
 
-_Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [[Track your video ad status|Good-Practises#track-your-video-ad-status]] to see a way to do so._
+_Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [[Track your video ad status|Good-Practices#track-your-video-ad-status]] to see a way to do so._
 
 You can call `viewControllerDisappeared:self:` method in viewDidDisappear inRead, in this case the ad will keep its current status to be able to be resumed later if needed.
 
