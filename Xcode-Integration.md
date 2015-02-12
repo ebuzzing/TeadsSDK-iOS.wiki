@@ -4,42 +4,30 @@ Note the TeadsSDK is targeted to run on devices with iOS 6.0 or newer.
 
 TeadsSDK distribution package is a downloadable archive that contains the following resources:
   * `TeadsSDK.framework` 
+  * `TeadsSDKResources.bundle` 
 
-First, copy `TeadsSDK.framework` file inside your project's directory. 
+First, copy `TeadsSDK.framework` and `TeadsSDKResources.bundle` file inside your project's directory. 
 
 * Open Xcode and load your target application project to start configuring the integration.
 
 * In the **Project Navigator**,
 
+  * Right-click on your Resources group (or any group of your project where you locate the resources) and select **"Add files to... "** and choose **TeadsSDKResources.bundle**.
+
+[[addframework.png]]
+
   * Right-click on the Frameworks group and select **"Add files to... "** and choose **TeadsSDK.framework**.
 
 [[addframework.png]]
 
-Check that `TeadsSDK.framework` appears in the **General** tab of your project, in **Embedded Binaries** and **Link Frameworks and Libraries** lists.
 
-[[general_framework.png]]
-
-Check that `TeadsSDK.framework` appears in the **Build Phases** tab of your project, in **Link Binaries With Libraries** and **Embed Frameworks** lists.
+Check that `TeadsSDK.framework` and `TeadsSDKResources.bundle` both appears in the **Build Phases** tab of your project, respectively in the **Link Binaries With Libraries** list and the **Copy Bundle Resources** list.
 
 [[build_phases_framework.png]]
 
 ###Configure Build Phases###
 Now add all the required iOS Frameworks listed below if your application is not already using them:
 
-* `AVFoundation.framework`
-* `CFNetwork.framework`
-* `CoreMedia.framework`
-* `CoreVideo.framework`
-* `CoreMotion.framework`
-* `EventKit.framework`
-* `Foundation.framework`
-* `MediaPlayer.framework`
-* `Security.framework`
-* `SystemConfiguration.framework`
-* `UIKit.framework`
-
-Also add the following dynamic libraries
-* `libz.dylib`
 * `libsqlite3.0.dylib`
 * `libxml2.dylib`
 
