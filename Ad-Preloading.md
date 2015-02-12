@@ -4,7 +4,7 @@
 - [Implementation](#implementation-in-your-.m-file)
   - [Native video ad preloading](#native-video-ad-preloading)
   - [Fullscreen video ad preloading](#fullscreen-video-ad-preloading)
-- [Receiving Teads Ad Factory Delegate Callbacks](#receiving-teads-ad-factory-delegate-callbaks)
+- [Receiving Teads Ad Factory Delegate Callbacks](#receiving-teads-ad-factory-delegate-callbacks)
 
 Teads SDK offers you the possibility to preload ads whenever you want, and use them anytime you want.
 
