@@ -5,4 +5,4 @@ You can integrate inRead ads in various UI elements:
 - [[TableView|InRead-in-a-Table-View]]
 - [[WebView|InRead-in-a-Web-View]]
 
-Check also [[Good Practises|Good-Practises]] to see other and more advanced ways to implement an inRead ad.
+Check also [[Good Practices|Good-Practices]] to see other and more advanced ways to implement an inRead ad.
