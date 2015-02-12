@@ -18,7 +18,7 @@ Declare a ```TeadsNativeVideo *teadsInSwipe``` property, and a boolean to track 
 @property (assign, nonatomic) BOOL teadsInSwipeIsLoaded;
   ```
 
-*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Then, add the following code to your view controller's viewDidLoad method : 
 
@@ -44,7 +44,7 @@ Now that you have a reference to a ```teadsInSwipe``` you can use the ```load```
   ```
 Calling the ```load``` method won’t display the ad straight away. It will load the content before you can show it.
 
-For further informations about inSwipe and TeadsNativeVideo integration, you can [[go to Good Practises|Good-Practises]].
+For further informations about inSwipe and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 In order to show the ad, you will need to wait for the interstitial to be properly loaded and then called (see listeners section below): 
 
