@@ -17,6 +17,8 @@
     -  [[inSwipe|inSwipe]]
   -  [[Interstitial (inFlow)|Interstitial]]
 
+### [[Ad Preloading|Ad-Preloading]]
+
 ### [[Good Practices|Good-Practices]]
 
 ### [[Contacts and useful information|Contacts-and-useful-information]]
