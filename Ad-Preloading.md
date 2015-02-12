@@ -1,4 +1,9 @@
-####TeadsAdFactory.
+####TeadsAdFactory
+
+####TeadsAdFactory
+- [Implementation](#Implementation)
+- [Native video ad preloading](#Native-video-ad-preloading)
+- [Fullscreen video ad preloading](#Fullscreen-video-ad-preloading)
 
 Teads SDK offers you the possibility to preload ads whenever you want, and use them anytime you want.
 
