@@ -15,7 +15,7 @@ Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track y
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
 @property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
-*(read [[Good Practises : track your video ad status |Good-Practises#track-your-video-ad-status]] to know when to set the tracking boolean)*
+*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Add the following code to your view controller's viewDidLoad method :
 
@@ -80,7 +80,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
   ```
 
 
-For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practises|Good-Practises]].
+For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 
 ### Receiving InRead Delegate Callbacks
