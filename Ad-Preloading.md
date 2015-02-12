@@ -1,13 +1,24 @@
 ##TeadsAdFactory
 
+Teads SDK offers you the possibility to preload ads whenever you want, and use them anytime you want.
 
 - [Restrictions](#restrictions)
 - [Teads Ad Factory Implementation](#teads-ad-factory-implementation)
   - [Native video ad preloading](#native-video-ad-preloading)
   - [Fullscreen video ad preloading](#fullscreen-video-ad-preloading)
+- [Show a preloaded video](#show-a-preloaded-video)
+  - [Native Video](#native-video)
+  - [Fullscreen Video](#fullscreen-video)
 - [Receiving Teads Ad Factory Delegate Callbacks](#receiving-teads-ad-factory-delegate-callbacks)
 
 ###Restrictions
+<u>**Quantity limit**</u>
+
+The limit is up to **5 ad preloaded for each type**. Meaning a maximum of 5 native and 5 fullscreen, until consumation or expiration to add a new one.
+
+<u>**Time limit**</u>
+
+The time limit to use a preloaded video is **5 minutes**. After that ad is removed from SDK caching system, and _teadsAdType:DidExpire:_ delegate method is triggered.
 
 ###Teads Ad Factory Implementation
 
@@ -51,6 +62,26 @@ To preload a fullscreen ad, do the following call :
 ```
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
+
+
+###Show a preloaded video
+
+####Native Video
+
+Here comes the magic : <u>you have nothing more than usual to do</u>. 
+
+Just init your native video with your Placement ID, and if you have previously preloaded a native video ad with TeadsAdFactory providing this Placement ID, it will automatically pick it. 
+
+You can then call `load` method of your native video when needed  _(read [[Native video|Native-video]] for native video implementations)_ .
+
+####Fullscreen video
+
+Here comes the magic again : <u>you have nothing more than usual to do</u>.
+
+Just init your fullscreen video with your Placement ID, and if you have previously preloaded a fullscreen video ad with TeadsAdFactory providing this Placement ID, it will automatically pick it. 
+
+You can then call `load` and `show` methods of your fullscreen video when needed  _(read [[Interstitial|Interstitial]] for fullscreen video implementations)_ .
+
 
 ###Receiving Teads Ad Factory Delegate Callbacks
 
