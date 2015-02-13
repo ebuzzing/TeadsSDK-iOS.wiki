@@ -39,8 +39,6 @@ The time limit to use a preloaded video is **5 minutes**. After that ad is remov
   // ... your other -viewDidLoad code ..
   
   [TeadsAdFactory setDelegate:self];
-
-  [TeadsAdFactory loadNativeVideoAdWithPid:@"YOUR_PLACEMENT_ID"];  
 }
 ```
 
