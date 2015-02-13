@@ -90,14 +90,14 @@ You can then call `load` and `show` methods of your fullscreen video when needed
  * AdVideo Failed to Load Creative
  */
 -(void)teadsAdType:(TeadsAdType)type withPid:(NSString *)pid didFailLoading:(TeadsError *)error {
-
+    NSLog(@"Ad with pid %@ failed loading", pid);
 }
 
 /**
  * AdVideo Will Load (loading)
  */
 -(void)teadsAdType:(TeadsAdType)type willLoad:(NSString *)pid {
-    
+    NSLog(@"Ad with pid %@ will load", pid);
 }
 
 /**
