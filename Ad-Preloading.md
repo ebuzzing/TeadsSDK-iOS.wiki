@@ -66,20 +66,31 @@ To preload a fullscreen ad, do the following call :
 
 ####Native Video
 
-Here comes the magic : <u>you have nothing more than usual to do</u>. 
+Just init your native video with your Placement ID as you would normally do _(read [[Native video|Native-video]] for native video implementations)_ . 
 
-Just init your native video with your Placement ID, and if you have previously preloaded a native video ad with TeadsAdFactory providing this Placement ID, it will automatically pick it. 
+Then if you preloaded a native video ad with TeadsAdFactory providing this Placement ID and you want to use it : **call `loadFromFactory` <u>instead</u> of `load`** method of your native video when needed. 
 
-You can then call `load` method of your native video when needed  _(read [[Native video|Native-video]] for native video implementations)_ .
+E.g. for inBoard : 
+```objective-c 
+self.teadsinBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID" tableView:self.tableView rootViewController:self delegate:self];
+.
+.
+[self.teadsinBoard loadFromFactory];
+```
 
 ####Fullscreen video
 
-Here comes the magic again : <u>you have nothing more than usual to do</u>.
+Just init your fullscreen video with your Placement ID _(read [[Interstitial|Interstitial]] for fullscreen video implementations)_ . 
 
-Just init your fullscreen video with your Placement ID, and if you have previously preloaded a fullscreen video ad with TeadsAdFactory providing this Placement ID, it will automatically pick it. 
+If you preloaded a fullscreen video ad with TeadsAdFactory providing this Placement ID and you want to use it : **call `loadFromFactory` <u>instead</u> of `load`** method of your fullscreen video when needed, and call normally `show` method to display ad.
 
-You can then call `load` and `show` methods of your fullscreen video when needed  _(read [[Interstitial|Interstitial]] for fullscreen video implementations)_ .
-
+E.g. for inSwipe : 
+```objective-c 
+self.teadsInSwipe = [[TeadsNativeVideo alloc] initInSwipeWithPlacementId:@"YOUR_PLACEMENT_ID" pageViewController:self insertionIndex:1 currentIndex:0 delegate:self];
+.
+.
+[self.teadsInSwipe loadFromFactory];
+```
 
 ###Receiving Teads Ad Factory Delegate Callbacks
 
