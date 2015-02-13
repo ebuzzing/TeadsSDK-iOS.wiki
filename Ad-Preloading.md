@@ -80,6 +80,8 @@ self.teadsinBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_
 
 ####Fullscreen video
 
+_(Coming soon for inFlow)_
+
 Just init your fullscreen video with your Placement ID _(read [[Interstitial|Interstitial]] for fullscreen video implementations)_ . 
 
 If you preloaded a fullscreen video ad with TeadsAdFactory providing this Placement ID and you want to use it : **call `loadFromFactory` <u>instead</u> of `load`** method of your fullscreen video when needed, and call normally `show` method to display ad.
