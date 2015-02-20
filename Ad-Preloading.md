@@ -78,6 +78,8 @@ self.teadsinBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_
 [self.teadsinBoard loadFromFactory];
 ```
 
+Your native video will still receive Native Video Delegate Callbacks.
+
 ####Fullscreen video
 
 Just init your fullscreen video with your Placement ID _(read [[Interstitial|Interstitial]] for fullscreen video implementations)_ . 
@@ -92,6 +94,7 @@ self.teadsInSwipe = [[TeadsNativeVideo alloc] initInSwipeWithPlacementId:@"YOUR_
 [self.teadsInSwipe loadFromFactory];
 ```
 
+Your fullscreen video will still receive Native Video Delegate Callbacks.
 ###Receiving Teads Ad Factory Delegate Callbacks
 
 ```objective-c 
