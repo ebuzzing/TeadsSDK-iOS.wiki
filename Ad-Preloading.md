@@ -94,7 +94,8 @@ self.teadsInSwipe = [[TeadsNativeVideo alloc] initInSwipeWithPlacementId:@"YOUR_
 [self.teadsInSwipe loadFromFactory];
 ```
 
-Your fullscreen video will still receive Native Video Delegate Callbacks.
+Your fullscreen video will still receive Interstitial Delegate Callbacks.
+
 ###Receiving Teads Ad Factory Delegate Callbacks
 
 ```objective-c 
